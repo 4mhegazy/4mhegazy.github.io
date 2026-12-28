@@ -1,19 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahmoud Hegazy</title>
-<style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;font-family:system-ui,sans-serif;background:#111;color:#f4f4f4;padding:24px;box-sizing:border-box}
-h1{font-size:clamp(2rem,7vw,3.5rem);margin:0 0 .5rem}
-p{margin:0;color:#aaa;font-size:1.1rem}
-</style>
+<meta name="claude:search" content="Personal one-page site for Mahmoud Hegazy. Scroll to pull a portrait apart into layers, rewire it with draggable nodes, and try colour variations of it. Parallax, large variable type.">
+<meta name="description" content="Mahmoud Hegazy. I build the system, then let it make the variations.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<main>
-<h1>Mahmoud Hegazy</h1>
-<p>Website coming soon.</p>
+
+<header class="bar">
+  <a class="mark" href="#top">Mahmoud Hegazy</a>
+  <div class="swatches" role="group" aria-label="Colour of the whole page"></div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="Introduction">
+    <h1 class="sr">Mahmoud Hegazy</h1>
+    <div class="name name-back" aria-hidden="true"><span>Mahmoud</span></div>
+    <div class="person"><canvas data-art="hero" width="1192" height="1155" role="img" aria-label="Portrait of Mahmoud: glasses, goatee, black turtleneck"></canvas></div>
+    <div class="name name-front" aria-hidden="true"><span>Hegazy</span></div>
+    <p class="lede">I build the system, then let it make the variations.</p>
+    <p class="cue">Scroll to take me apart.</p>
+  </section>
+
+  <section class="layers" aria-labelledby="layers-title">
+    <div class="pin">
+      <div class="layers-copy">
+        <h2 id="layers-title">Take anything apart and it’s layers.</h2>
+        <ul>
+          <li data-layer="0"><b>The backdrop.</b> Sets the scene and stays out of the way.</li>
+          <li data-layer="1"><b>The name.</b> Says who it is.</li>
+          <li data-layer="2"><b>The person.</b> The part you shouldn’t fake.</li>
+          <li data-layer="3"><b>The colour.</b> Change it once and it changes everywhere.</li>
+        </ul>
+      </div>
+      <div class="scene">
+        <div class="stack">
+          <figure class="plane" data-i="0"><canvas data-art="l-back" width="1192" height="1155"></canvas><figcaption>Backdrop</figcaption></figure>
+          <figure class="plane" data-i="1"><canvas data-art="l-name" width="1192" height="1155"></canvas><figcaption>Name</figcaption></figure>
+          <figure class="plane" data-i="2"><canvas data-art="l-person" width="1192" height="1155"></canvas><figcaption>Person</figcaption></figure>
+          <figure class="plane" data-i="3"><canvas data-art="l-colour" width="1192" height="1155"></canvas><figcaption>Colour</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <h2 id="work-title" class="sr">What I do</h2>
+    <p class="drift" data-drift="-1" aria-hidden="true">set up once, set up once, set up once</p>
+    <article>
+      <h3>Visual systems</h3>
+      <p>For people who make things and need to show every version of them. I set it up once, and new images stop meaning a new shoot or a blank canvas.</p>
+    </article>
+    <article>
+      <h3>Tools for them</h3>
+      <p>So whoever runs the system can get it right without being a designer, and the designer stops repeating the same clicks.</p>
+    </article>
+    <p class="drift" data-drift="1" aria-hidden="true">play forever, play forever, play forever</p>
+  </section>
+
+  <section class="wire" aria-labelledby="wire-title">
+    <h2 id="wire-title">Parts matter once they’re connected.</h2>
+    <p class="hint">Pick options<span class="drag">, drag the boxes</span>, or click a dot to unplug it.</p>
+    <div class="board">
+      <svg class="wires" aria-hidden="true"></svg>
+      <div class="node" data-node="colour">
+        <h3>Colour</h3>
+        <div class="opts swatches" role="group" aria-label="Turtleneck colour"></div>
+        <button class="port out" aria-pressed="true" aria-label="Colour connected"></button>
+      </div>
+      <div class="node" data-node="backdrop">
+        <h3>Backdrop</h3>
+        <div class="opts" data-opts="bg" role="group" aria-label="Backdrop"></div>
+        <button class="port out" aria-pressed="true" aria-label="Backdrop connected"></button>
+      </div>
+      <div class="node" data-node="shape">
+        <h3>Name</h3>
+        <div class="opts" data-opts="shape" role="group" aria-label="Name width"></div>
+        <button class="port out" aria-pressed="true" aria-label="Name connected"></button>
+      </div>
+      <div class="node output" data-node="out">
+        <h3>Me</h3>
+        <span class="port in" data-in="colour"></span>
+        <span class="port in" data-in="backdrop"></span>
+        <span class="port in" data-in="shape"></span>
+        <canvas data-art="out" width="1192" height="1155" role="img" aria-label="Portrait built from the connected parts"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="variations" aria-labelledby="var-title">
+    <h2 id="var-title">Set it up once. Then play.</h2>
+    <p class="hint">Twelve of me, drawn by this page from a single photo. Pick one and the whole page follows.</p>
+    <div class="wall"></div>
+  </section>
+
+  <section class="hello" aria-labelledby="hello-title">
+    <h2 id="hello-title">Say hello.</h2>
+    <p>I like thinking a thing through once, so it keeps working afterwards. If that’s your kind of thing too, I’d like to hear from you.</p>
+    <!-- Contact links are placeholders until confirmed. -->
+    <ul class="links">
+      <li><span>Email <small>to be added</small></span></li>
+      <li><span>LinkedIn <small>to be added</small></span></li>
+      <li><span>Instagram <small>to be added</small></span></li>
+    </ul>
+    <footer>© 2026 Mahmoud Hegazy</footer>
+  </section>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
