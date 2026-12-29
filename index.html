@@ -925,7 +925,7 @@ if(SPECS_ON){ $('#specs').hidden=false; for(let n=0;n<12;n++) $('#grid').appendC
 $('#specs').onclick=e=>{ const on=document.body.classList.toggle('specs'); e.currentTarget.setAttribute('aria-pressed',on); e.currentTarget.textContent=on?'Hide':'Specs'; }; }
 /* say hello: a form that posts to a mail relay, since GitHub Pages has no server of its own */
 const say=$('#say'), form=$('#sayform'), done=say.querySelector('.done'), stat=form.querySelector('.stat'), send=form.querySelector('.send');
-const TO='mh@mahmoudhegazy.com', RELAY='https://api.web3forms.com/submit', KEY='ac612d9b-4208-417a-ba80-7e3f2c7e3ad1';
+const TO='mh@mahmoudhegazy.com', RELAY='https://api.web3forms.com/submit', KEY='0e26379a-266c-4478-9644-52c02022aa23';
 let from=null;
 const behind=on=>['#home','#track'].forEach(q=>$(q).inert=on);   /* keyboard and screen readers stay in the pop-up */
 function openSay(){ from=document.activeElement; form.hidden=false; done.hidden=true; stat.textContent=''; document.documentElement.classList.add('locked'); behind(true); say.hidden=false; form.elements.name.focus({preventScroll:true}); }
