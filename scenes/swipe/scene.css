@@ -17,7 +17,7 @@
 #next{left:calc(50% + 34px + var(--n,7)*23px)}
 
 /* phone */
-@media (max-width:760px){
+@media (max-width:760px) and (min-height:501px), (max-width:760px) and (max-aspect-ratio:3/2){
   .arrow{display:none}
   #word{top:25%}
   #scene-swipe .lead{bottom:calc(var(--pad) + 76px);max-width:9em}
@@ -30,4 +30,15 @@
 @media (min-width:761px) and (orientation:portrait){
   #scene-swipe .lead{bottom:calc(var(--pad) + 76px)}
   #scene-swipe .count{bottom:calc(var(--pad) + 82px)}
+}
+
+/* a phone held sideways: very short and wide */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  #word{left:66%;top:42%}
+  #scene-swipe .lead{top:calc(var(--pad) + 40px);bottom:auto;font-size:clamp(18px,10vh,32px)}
+  #scene-swipe .count{right:28px}
+  .arrow{display:none}
+  #rail{left:var(--pad);transform:none;gap:4px;padding:4px;bottom:var(--pad)}
+  #rail button{width:24px;height:24px}
+  #rail button[aria-pressed="true"]{width:40px;transform:translateY(-3px)}
 }

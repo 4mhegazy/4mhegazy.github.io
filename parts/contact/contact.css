@@ -25,3 +25,19 @@
 #say .copies button:hover{background:var(--moss);color:var(--cream)}
 #say .done p{font-size:16px}
 @media (prefers-reduced-motion:reduce){ #say,#say .card{animation:none} }
+
+/* a phone held sideways: very short and wide */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  #say{padding:6px}
+  #say .card{width:min(600px,100%);padding:9px 20px 10px;border-radius:20px}
+  #say h2{font-size:22px;margin-bottom:4px}
+  #say .x{top:8px;right:8px;width:34px;height:34px}
+  #say form:not([hidden]){display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+  #say form>*{grid-column:1/-1}
+  #say form>label:nth-of-type(1){grid-column:1}
+  #say form>label:nth-of-type(2){grid-column:2}
+  #say label{margin-bottom:6px;font-size:12px}
+  #say input,#say textarea{margin-top:2px;padding:5px 12px;border-radius:10px}
+  #say textarea{min-height:40px;height:40px}
+  #say .send{padding:8px;font-size:15px;margin-top:0}
+}

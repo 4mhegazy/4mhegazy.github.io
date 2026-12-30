@@ -12,8 +12,16 @@
 #tally b{display:block;font-family:var(--display);font-size:clamp(48px,7vw,120px);line-height:.9;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums;letter-spacing:.012em}
 
 /* phone */
-@media (max-width:760px){
+@media (max-width:760px) and (min-height:501px), (max-width:760px) and (max-aspect-ratio:3/2){
   #scene-walls .veil{background:linear-gradient(180deg,var(--bone) 23%,rgba(236,232,223,0) 36%),linear-gradient(0deg,var(--bone) 24%,rgba(236,232,223,0) 42%)}
   #scene-walls .big{font-size:15.5vw;bottom:calc(var(--pad) + 6px)}
   #tally{bottom:auto;top:calc(var(--pad) + 112px);right:0;left:0;text-align:center}
+}
+
+/* a phone held sideways: very short and wide */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  #scene-walls .small{top:calc(var(--pad) + 5px);font-size:clamp(15px,8vh,28px)}
+  #scene-walls .big{font-size:min(6vw,13.5vh)}
+  #tally{right:28px}
+  #tally b{font-size:clamp(28px,16vh,60px)}
 }

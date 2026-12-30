@@ -12,6 +12,8 @@ export const canvas = (w,h) => { const c=document.createElement('canvas'); c.wid
 export const rgb = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const NARROW = 760;                                     // screens narrower than this get the phone layout
+const SIDEWAYS = matchMedia('(max-height:500px) and (min-aspect-ratio:3/2)');
+export const sideways = () => SIDEWAYS.matches;                // a phone held sideways; the stylesheets ask the same question
 export const mode = () => document.body.dataset.mode;          // 'home' or 'product'
 export const pointer = {x:0, y:0};                             // -1..1 across the screen
 

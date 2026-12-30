@@ -17,7 +17,7 @@
 //       colourStart(v) -> ms   a colour change begins; return how long to hold the old colour
 //       colourSettled()        the new colour is now in place
 //       colour(v, dir, n)      the colourway is now n
-import {$, $$, el, clamp, lerp, fill, reduce, mode, pointer, ensureStyle, NARROW, WORDS} from './dom.js';
+import {$, $$, el, clamp, lerp, fill, reduce, mode, pointer, ensureStyle, NARROW, sideways, WORDS} from './dom.js';
 import {S} from './state.js';
 import {has, need, view, fileURL, designsReady, finishesReady} from './painter.js';
 import {fetchImage, src} from './assets.js';
@@ -37,7 +37,9 @@ let scenes=[], ticks=[], positions=[], colourTimer, onScreen=-1;
 const glide = t => t*(.5+t*(1.5-t));
 
 const each = (hook,...args) => scenes.map(x=>x.hooks[hook]?.(...args));
-const size = () => ({W:S.W, H:S.H, narrow:S.W<NARROW});
+/* what scenes are told about the screen: narrow = an upright phone, side = a phone held sideways */
+const shape = (W,H) => ({W, H, side:sideways(), narrow:W<NARROW&&!sideways()});
+const size = () => shape(S.W,S.H);
 
 export function paint(){ product.draw(S, paint); each('paint'); }
 
@@ -53,9 +55,11 @@ export function select(k,dir){
   paint();
 }
 
+let through=0;                                  // how far down the story the visitor is, 0 to 1
 function read(){
   if(!last) return;
-  const u=clamp(scrollY/(track.offsetHeight-S.H))*LENGTH;
+  through=clamp(scrollY/(track.offsetHeight-S.H));
+  const u=through*LENGTH;
   const i=Math.min(last-1,Math.floor(u/STRIDE));
   const next=i+clamp((u-i*STRIDE)/SCROLL_PER_SCENE);
   if(!reduce) S.travel+=Math.abs(next-S.goal);
@@ -69,7 +73,7 @@ export function measure(){
 }
 /** where the product will be when a story opens, for the front page's flight */
 export function landing(W,H){
-  return {x:.5,y:.5,h:.4,...scenes[0]?.hooks.position?.({W,H,narrow:W<NARROW})};
+  return {x:.5,y:.5,h:.4,...scenes[0]?.hooks.position?.(shape(W,H))};
 }
 
 /** open a product: every scene is rebuilt for it */
@@ -116,7 +120,15 @@ export function init(actions){
 
   stage.addEventListener('pointermove',e=>{ if(reduce||e.pointerType==='touch') return; pointer.x=e.clientX/S.W*2-1; pointer.y=e.clientY/S.H*2-1; });
   addEventListener('scroll',read,{passive:true});
-  addEventListener('resize',()=>{ if(S.product) measure(); });
+  addEventListener('resize',()=>{
+    if(!S.product) return;
+    // turning the phone changes every scene's length, so keep the visitor at the same point of the story
+    // (a change of height alone is the browser hiding its bars, and is left to the scroll)
+    const turned=stage.clientWidth!==S.W;
+    if(turned) scrollTo({top:through*(track.offsetHeight-stage.clientHeight),behavior:'instant'});
+    measure();
+    if(turned) S.s=S.goal;
+  });
 }
 
 export function frame(now,dt){

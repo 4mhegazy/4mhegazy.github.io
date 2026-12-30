@@ -1,5 +1,5 @@
 // The front page: the products on a ring; moving or tapping throws off new versions.
-import {$, $$, el, clamp, lerp, rnd, pick, fill, rich, reduce, mode, pointer, ensureStyle, NARROW, WORDS} from '../core/dom.js';
+import {$, $$, el, clamp, lerp, rnd, pick, fill, rich, reduce, mode, pointer, ensureStyle, NARROW, sideways, WORDS} from '../core/dom.js';
 import {view, designsReady, finishesReady} from '../core/painter.js';
 import {copyright} from '../parts/copyright/copyright.js';
 import * as shadow from '../parts/shadow/shadow.js';
@@ -25,8 +25,8 @@ function turnTo(i){ let d=mod(i-mod(Math.round(aim))); if(d>N/2) d-=N; aim=Math.
 export function fit(){
   const w=$('#hword'), W0=home.clientWidth, H0=home.clientHeight; if(!W0) return;
   w.style.fontSize='100px';
-  const tallest=H0*(W0<NARROW?.2:.44);
-  w.style.fontSize=Math.min(100*W0*.92/w.offsetWidth, tallest)+'px';
+  const side=sideways(), tallest=H0*(side?.4:W0<NARROW?.2:.44);      // sideways, the word sits behind the ring on the right
+  w.style.fontSize=Math.min(100*W0*(side?.5:.92)/w.offsetWidth, tallest)+'px';
   wordLow=w.offsetTop+tallest*.4;            // the lowest any of the giant words can reach (its line is .8 high, centred)
 }
 function setFront(i,dir){
@@ -74,20 +74,21 @@ function burst(x,y,n,mine){
 }
 
 export function frame(now,dt){
-  const W0=home.clientWidth, H0=home.clientHeight, small=W0<NARROW, sec=now/1000;
+  const W0=home.clientWidth, H0=home.clientHeight, side=sideways(), small=W0<NARROW&&!side, sec=now/1000;
+  const mid=W0*(side?.7:.5);                             // sideways, the words have the left of the screen
   pos=reduce?aim:lerp(pos,aim,1-Math.pow(grab&&dragged?.00001:.004,dt));
   const near=mod(Math.round(pos));
   if(near!==front) setFront(near,Math.sign(aim-pos)||1);
-  const oh=Math.min(H0*(small?.41:.55), W0*(small?.9:.62)), ow=oh*200/240;
+  const oh=side?Math.min(H0*.66,W0*.3):Math.min(H0*(small?.41:.55), W0*(small?.9:.62)), ow=oh*200/240;
   // the two waiting products sit low enough that they and their names clear the giant word, and stay on screen
   const far=oh*.36, above=Math.max(...PRODUCTS.map(p=>.5-p.box[1]/240))*far, below=Math.max(...PRODUCTS.map(p=>(p.box[1]+p.box[3])/240-.5))*far;
-  const back=clamp(wordLow+above+(small?20:26), H0*.72, H0-below-8);
+  const back=side?H0*.8:clamp(wordLow+above+(small?20:26), H0*.72, H0-below-8);
   // and sideways between the buttons and the corner text: further out on a phone held sideways, further in on a short wide window
-  const spread=small?.47:H0<500?.41:H0<700&&W0>1100?.345:.385;
+  const spread=side?.22:small?.47:H0<500?.41:H0<700&&W0>1100?.345:.385;
   orbs.forEach((o,i)=>{
     const a=(i-pos)*Math.PI*2/N, d=clamp((Math.cos(a)+.5)/1.5), k=Math.pow(d,1.5);
-    const x=W0*.5+Math.sin(a)*W0*spread;
-    const rest=lerp(back,H0*(small?.565:.575),k),bob=(reduce?0:Math.sin(sec*1.3+i*2.1)*9)+(i===front?pointer.y*9:0), y=rest+bob;
+    const x=mid+Math.sin(a)*W0*spread;
+    const rest=lerp(back,H0*(side?.57:small?.565:.575),k),bob=(reduce?0:Math.sin(sec*1.3+i*2.1)*9)+(i===front?pointer.y*9:0), y=rest+bob;
     const tilt=Math.sin(a)*11+(reduce?0:Math.sin(sec*.8+i)*2.5)+(i===front?pointer.x*5:0);
     o.style.height=oh+'px'; o.style.width=ow+'px';
     o.style.transform=`translate(${x-ow/2}px,${y-oh/2}px) scale(${lerp(.36,1,k)}) rotate(${tilt}deg)`;
@@ -97,20 +98,20 @@ export function frame(now,dt){
     shadow.under(floors[i],PRODUCTS[i],{x,y:rest,height:oh*lerp(.36,1,k),rise:-bob,o:lerp(.6,1,k)});
     // its name sits on top of it, centred on what shows of it, tips with it, and fades as it comes to the front
     const [left,top,wide]=PRODUCTS[i].box, size=lerp(.36,1,k), turn=tilt*Math.PI/180;
-    const dx=(left+wide/2-100)/200*ow*size, dy=(top/240-.5)*oh*size-(small?12:17);
+    const dx=(left+wide/2-100)/200*ow*size, dy=(top/240-.5)*oh*size-(side?9:small?12:17);
     names[i].style.transform=`translate(${x+dx*Math.cos(turn)-dy*Math.sin(turn)}px,${y+dx*Math.sin(turn)+dy*Math.cos(turn)}px) translate(-50%,-50%) rotate(${tilt}deg)`;
     names[i].style.opacity=clamp(1-k*2.5);
     names[i].style.zIndex=o.style.zIndex;
   });
   // the arrows stand a little off the front product; on wide screens low enough to clear the giant word
-  const size=turns[0].node.offsetWidth, edge=PRODUCTS[front].box[2]/200*ow/2+(small?28:43);
+  const size=turns[0].node.offsetWidth, edge=PRODUCTS[front].box[2]/200*ow/2+(side?24:small?28:43);
   reach=reach?lerp(reach,edge,1-Math.pow(.001,dt)):edge;
-  turns.forEach(t=>{ const x=clamp(W0/2+t.side*reach,(small?16:20),W0-(small?16:20));
-    t.node.style.transform=`translate(${x-size/2}px,${H0*(small?.54:H0>W0?.575:.69)-size/2}px)`; });
+  turns.forEach(t=>{ const x=clamp(mid+t.side*reach,(small?16:20),W0-(small?16:20));
+    t.node.style.transform=`translate(${x-size/2}px,${H0*(side?.74:small?.54:H0>W0?.575:.69)-size/2}px)`; });
   if(reduce||busy||front<0) return;
   flip+=dt; idle+=dt;
   if(flip>1.3){ flip=0; dressOrb(front); orbs[front].firstChild.animate([{transform:'scale(.9)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,1.8,.4,1)'}); }
-  if(idle>3.2&&!grab){ idle=-1.6; burst(W0*.5,H0*.56,9,false); }
+  if(idle>3.2&&!grab){ idle=-1.6; burst(mid,H0*.56,9,false); }
 }
 
 /* open a story: the product flies to its place on the next screen */

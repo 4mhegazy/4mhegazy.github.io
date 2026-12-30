@@ -31,7 +31,7 @@ export default {
     section.querySelector('#hello').onclick=ctx.openContact;
 
     return {
-      position: ({W,H,narrow}) => narrow ? {x:.83,y:.6,h:.135,r:-9} : {x:H>W?.84:Math.min(.86,.5+.35*H/W), y:.66, h:H>W?.19:.3, r:-9},
+      position: ({W,H,narrow,side}) => side ? {x:.89,y:.58,h:.32,r:-9} : narrow ? {x:.83,y:.6,h:.135,r:-9} : {x:H>W?.84:Math.min(.86,.5+.35*H/W), y:.66, h:H>W?.19:.3, r:-9},
       showProduct(){ photo.src=ctx.painter.src(PHOTO); },
     };
   },

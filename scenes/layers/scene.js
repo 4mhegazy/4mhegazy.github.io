@@ -1,5 +1,5 @@
 // The picture taken apart: light and scene, blank product, artwork, print.
-import {el, rich, fill, clamp, ease, WORDS} from '../../core/dom.js';
+import {el, rich, fill, clamp, ease, WORDS, sideways} from '../../core/dom.js';
 
 const words = WORDS.layers, REACH=.4;            // the pieces are out for this much scroll either side of the middle
 const BACKDROP = new URL('backdrop.webp', import.meta.url).href;
@@ -46,16 +46,16 @@ export default {
         layers[1].box.firstChild ? later=setTimeout(()=>{ paintParts(); sheet(); },400) : (paintParts(), sheet());   /* out of sight, so it can wait for the swipe to finish */
       },
       frame({local,sec}){
-        const {W,H}=state;
+        const {W,H}=state, side=sideways();
         const on=local>=-REACH&&local<=REACH;
         const e=ease(clamp((local+REACH)/.4))*ease(clamp((REACH-local)/.4));
         stackEl.style.visibility=tags.style.visibility=on?'visible':'hidden';
         if(!on) return;
-        const stack=W<760||H>W, lh=H*(stack?.16:.38), sc=lh/240;
+        const stack=!side&&(W<760||H>W), lh=H*(stack?.16:side?.36:.38), sc=lh/240;
         layers.forEach((o,k)=>{
           const off=k-1.5;
           const x=stack?W*.34:W*.5+off*e*W*.215;
-          const y=stack?H*.525+off*e*H*.15:H*.44-off*e*H*.03;
+          const y=stack?H*.525+off*e*H*.15:H*(side?.41:.44)-off*e*H*.03;
           o.box.style.transform=`translate3d(${x}px,${y+Math.sin(sec*1.2+k)*5*e}px,0) scale(${sc}) skewY(${-5*e}deg)`;
           o.tag.style.opacity=clamp((e-.6)*2.5);
           o.box.style.opacity=k===0?e:1;

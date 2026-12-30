@@ -1,1 +1,6 @@
 .mh{width:40px;height:40px;display:block}
+
+/* a phone held sideways: very short and wide */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  .mh{width:30px;height:30px}
+}

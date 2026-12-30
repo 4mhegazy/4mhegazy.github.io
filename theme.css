@@ -26,3 +26,5 @@
   /* spacing from the screen edge */
   --pad:clamp(16px,2.6vw,40px);
 }
+/* a phone held sideways: every bit of height counts */
+@media (max-height:500px) and (min-aspect-ratio:3/2){ :root{--pad:12px} }

@@ -6,7 +6,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--flame);outline-offs
 
 /* the story: a tall page with a screen-sized stage stuck to the top */
 #track{position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+#stage{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;isolation:isolate}
 #scenes{position:absolute;inset:0;isolation:isolate}
 .scene{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0)}
 .scene.first{clip-path:none}

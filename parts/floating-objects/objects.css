@@ -7,3 +7,8 @@
 .shadow.front{z-index:39;filter:blur(7px)}
 .shadow.back{z-index:4;filter:blur(2px)}
 @media (max-width:760px){ .piece.side,.shadow.side{display:none} }
+
+/* a phone held sideways: very short and wide */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  .piece.side,.shadow.side{display:none}
+}

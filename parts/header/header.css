@@ -14,3 +14,10 @@ header [hidden]{display:none}
   header .r{gap:5px}
   header button{padding:6px 10px}
 }
+
+/* a phone held sideways: very short and wide */
+@media (max-height:500px) and (min-aspect-ratio:3/2){
+  header button{padding:4px 10px;font-size:11px}
+  #ticks{right:4px}
+  #ticks button{height:15px}
+}

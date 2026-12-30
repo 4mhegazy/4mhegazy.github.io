@@ -39,9 +39,9 @@ export default {
 
     /* the colourway's name, as big as the screen allows */
     function fitWord(){
-      const {W,H,narrow}=ctx.size();
+      const {W,H,narrow,side}=ctx.size();
       word.style.fontSize='100px';
-      word.style.fontSize=Math.min(100*W*.94/word.offsetWidth, H*(narrow?.24:.6))+'px';
+      word.style.fontSize=Math.min(100*W*(side?.5:.94)/word.offsetWidth, H*(side?.44:narrow?.24:.6))+'px';
     }
     function mark(n){
       word.textContent=colours[n].name; ver.textContent=String(n+1).padStart(3,'0');
@@ -49,7 +49,7 @@ export default {
     }
 
     return {
-      position: ({narrow,H}) => narrow ? {x:.5,y:.49,h:.46,r:-4} : {x:.5,y:H<720?.52:.555,h:H<720?.58:.64,r:-4},
+      position: ({narrow,side,H}) => side ? {x:.66,y:.5,h:.74,r:-4} : narrow ? {x:.5,y:.49,h:.46,r:-4} : {x:.5,y:H<720?.52:.555,h:H<720?.58:.64,r:-4},
       showProduct(p){
         mark(state.index);
         lead.innerHTML=rich(words.title,{noun:p.noun});

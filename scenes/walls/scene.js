@@ -32,7 +32,7 @@ export default {
     let drift=0;                                   // the corridor also creeps forward on its own
 
     return {
-      position: ({narrow}) => narrow ? {x:.5,y:.46,h:.24,r:6} : {x:.53,y:.5,h:.32,r:6},
+      position: ({narrow,side}) => side ? {x:.55,y:.48,h:.42,r:6} : narrow ? {x:.5,y:.46,h:.24,r:6} : {x:.53,y:.5,h:.32,r:6},
       showProduct: dress,
       refresh: dress,
       frame({local,dt}){
