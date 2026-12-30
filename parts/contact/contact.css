@@ -19,5 +19,9 @@
 #say .stat{font-size:14px;line-height:1.45;margin-top:10px}
 #say .stat:empty{display:none}
 #say .stat a{color:var(--cobalt);font-weight:700}
+#say .copies{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#say .copies[hidden]{display:none}
+#say .copies button{flex:1 1 150px;padding:10px 14px;border-radius:999px;border:1px solid currentColor;font-weight:700;font-size:14px}
+#say .copies button:hover{background:var(--moss);color:var(--cream)}
 #say .done p{font-size:16px}
 @media (prefers-reduced-motion:reduce){ #say,#say .card{animation:none} }

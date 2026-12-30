@@ -3,6 +3,8 @@
 //
 // In the text:  *stars* = the italic serif accent   \n = new line   {noun} {name} = filled in per product
 export const WORDS = {
+  legal: '© {year} Mahmoud Hegazy. All rights reserved.',     // {year} fills itself in
+
   header: {home:'Samples', hello:'Say hello', logo:'MH, all samples', specs:'Specs', hideSpecs:'Hide'},
 
   front: {
@@ -85,6 +87,10 @@ export const WORDS = {
     sent: 'Sent. *Thank you.*',
     reply: 'I’ll reply to you by email.',
     failed: 'That didn’t send from here. Your message is still above, or email it to ',
+    copyEmail: 'Copy email address',
+    copyMessage: 'Copy message',
+    copied: 'Copied ✓',
+    copyByHand: 'Selected, now copy it',
     greeting: 'Hello from {name}',
     subject: 'Hello from {name} (mahmoudhegazy.com)',
   },

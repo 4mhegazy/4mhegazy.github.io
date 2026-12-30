@@ -1,6 +1,7 @@
 // The person: name, photo and the two ways on.
 import {WORDS} from '../../core/dom.js';
 import {figure} from '../../core/placeholder.js';
+import {copyright} from '../../parts/copyright/copyright.js';
 
 const words = WORDS.about;
 const PHOTO = new URL('portrait.webp', import.meta.url).href;
@@ -19,6 +20,7 @@ export default {
       <div class="giant serif n2" aria-hidden="true">${words.last}</div>
       <h2 class="head lead">${words.title}</h2>
       <div class="contact"><button class="ghost" id="again">${words.again}</button><button class="cta" id="hello">${words.hello}</button></div>`;
+    copyright(section);
     const photo=section.querySelector('#me'), frame=section.querySelector('#portrait');
     photo.onerror=()=>ctx.painter.fetchImage(PHOTO).then(got=>{ photo.src=got.src; },()=>{
       if(frame.classList.contains('missing')) return;

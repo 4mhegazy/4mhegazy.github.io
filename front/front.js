@@ -1,6 +1,7 @@
 // The front page: the products on a ring; moving or tapping throws off new versions.
 import {$, $$, el, clamp, lerp, rnd, pick, fill, rich, reduce, mode, pointer, ensureStyle, NARROW, WORDS} from '../core/dom.js';
 import {view, designsReady, finishesReady} from '../core/painter.js';
+import {copyright} from '../parts/copyright/copyright.js';
 import * as shadow from '../parts/shadow/shadow.js';
 import {PRODUCTS} from '../config.js';
 import {COLOURS, CROWD} from '../colours.js';
@@ -163,6 +164,7 @@ export function render(){
     <ol class="steps cap">${words.steps.map(t=>`<li>${t}</li>`).join('')}</ol>
     <p class="hint cap"><span class="mouse">${rich(words.hintMouse)}</span><span class="touch">${words.hintTouch}</span></p>
     <div id="dock"><div id="tabs" role="group" aria-label="${words.tabs}"></div><button id="enter"></button></div>`;
+  copyright(home);
   ring=$('#ring'); trail=$('#trail'); cta=$('#enter');
   el('div',{id:'cover','aria-hidden':'true'},'',document.body);
 }

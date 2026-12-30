@@ -61,8 +61,8 @@
   .head1 br{display:inline}
   .head1 p{font-size:14px;max-width:30ch;margin-left:auto;margin-right:auto}
   #hword{top:33.5%}
-  #dock{flex-direction:column;gap:10px}
-  .hint{display:block;left:0;right:0;bottom:calc(var(--pad) + 122px);text-align:center}
+  #dock{flex-direction:column;gap:10px;bottom:calc(var(--pad) + 6px)}
+  .hint{display:block;left:0;right:0;bottom:calc(var(--pad) + 128px);text-align:center}
   .hint .mouse{display:none}
   .hint .touch{display:inline}
   .top .right{gap:10px}
