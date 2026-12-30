@@ -1,0 +1,23 @@
+/* the say-hello pop-up */
+.locked,.locked body{overflow:hidden}
+#say{position:fixed;inset:0;z-index:1000;display:flex;padding:12px;overflow:auto;overscroll-behavior:contain;background:rgba(30,26,14,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:dim .3s}
+#say[hidden]{display:none}
+#say .card{position:relative;margin:auto;width:min(480px,100%);border-radius:28px;padding:34px 30px 26px;background:var(--cream);color:var(--moss);box-shadow:0 40px 90px rgba(20,14,4,.35);animation:pop .45s cubic-bezier(.16,1,.3,1)}
+@keyframes dim{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+#say h2{font-size:44px;line-height:1;font-weight:800;font-stretch:80%;letter-spacing:.012em;margin-bottom:18px}
+#say h2 em{color:var(--cobalt);font-size:1.1em;font-weight:400}
+#say .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid currentColor;font-size:16px}
+#say .x:hover{background:var(--moss);color:var(--cream)}
+#say label{display:block;font-weight:700;font-size:13px;margin-bottom:12px}
+#say input,#say textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid rgba(35,42,18,.3);background:var(--field);color:inherit;font:500 16px/1.4 inherit;font-family:inherit}
+#say textarea{resize:vertical;min-height:96px}
+#say input:focus,#say textarea:focus{outline:2px solid var(--cobalt);outline-offset:1px;border-color:transparent}
+#say .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#say .send{width:100%;padding:15px;border-radius:999px;background:var(--moss);color:var(--cream);font-weight:800;font-size:17px;margin-top:4px}
+#say .send[disabled]{opacity:.55}
+#say .stat{font-size:14px;line-height:1.45;margin-top:10px}
+#say .stat:empty{display:none}
+#say .stat a{color:var(--cobalt);font-weight:700}
+#say .done p{font-size:16px}
+@media (prefers-reduced-motion:reduce){ #say,#say .card{animation:none} }

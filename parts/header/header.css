@@ -1,0 +1,16 @@
+/* --chrome is set by each scene (its `header` colour) */
+header{position:absolute;z-index:50;left:var(--pad);right:var(--pad);top:var(--pad);display:flex;justify-content:space-between;align-items:center;color:var(--chrome,#fff);pointer-events:none}
+header .logo{display:flex;font-weight:800;font-size:19px;letter-spacing:.01em;pointer-events:auto}
+header .r{display:flex;gap:8px;pointer-events:auto}
+header button{border:1px solid currentColor;border-radius:999px;padding:7px 14px}
+header .logo{border:0;padding:0;border-radius:50%}
+header [hidden]{display:none}
+/* the dots down the right side, one per scene */
+#ticks{position:absolute;z-index:50;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;color:var(--chrome,#fff)}
+#ticks button{width:18px;height:22px;position:relative}
+#ticks button::after{content:"";position:absolute;top:2px;bottom:2px;left:8px;width:2px;background:currentColor;opacity:.3}
+#ticks button[aria-current="true"]::after{opacity:1;width:4px;left:7px}
+@media (max-width:760px){
+  header .r{gap:5px}
+  header button{padding:6px 10px}
+}

@@ -1,0 +1,3 @@
+.shadow.of-hero{z-index:14}
+#hero{position:absolute;left:0;top:0;width:1000px;height:1200px;margin:-600px 0 0 -500px;z-index:20;pointer-events:none;will-change:transform,opacity}
+#hero canvas{position:relative;width:100%;height:100%;display:block}

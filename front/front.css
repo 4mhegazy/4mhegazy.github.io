@@ -1,0 +1,75 @@
+/* front page: the products on a ring; moving makes versions */
+#home{position:fixed;inset:0;z-index:100;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;--hb:#d9a48f;--hf:#38160c;background:var(--hb);color:var(--hf);transition:background-color .6s,color .4s}
+#home:active{cursor:grabbing}
+[data-mode="product"] #home{display:none}
+#drift{position:absolute;inset:-420px 0 0 -420px;opacity:.16;animation:drift 36s linear infinite;pointer-events:none}
+@keyframes drift{to{transform:translate(420px,420px)}}
+#hglow{position:absolute;inset:0;background:radial-gradient(46% 48% at 50% 56%,rgba(255,255,255,.3),transparent 72%);pointer-events:none}
+.top{position:absolute;left:var(--pad);right:var(--pad);top:var(--pad);display:flex;justify-content:space-between;align-items:center;z-index:20;pointer-events:none}
+.top b{display:flex;font-weight:800;font-size:19px}
+.top .right{display:flex;align-items:center;gap:16px}
+.top button{border:1px solid currentColor;border-radius:999px;padding:7px 14px;pointer-events:auto;white-space:nowrap}
+.tally{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.tally strong{font-family:var(--display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.head1{position:absolute;left:var(--pad);right:var(--pad);top:calc(var(--pad) + 40px);text-align:center;z-index:20;pointer-events:none}
+.head1 h1{font-size:min(5.6vw,9.2vh,104px);line-height:.95;font-weight:800;font-stretch:78%;letter-spacing:.014em;word-spacing:.08em;text-transform:uppercase}
+.head1 h1 em{font-size:1.14em}
+.head1 br{display:none}
+.head1 p{margin-top:8px;font-size:clamp(14px,1.3vw,19px);font-weight:500}
+.rise{display:inline-block;animation:rise .8s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(60%) rotate(4deg)}}
+#hword{left:50%;top:48%;font-stretch:92%;transform:translate(-50%,-50%);z-index:1}
+.orb{position:absolute;left:0;top:0;pointer-events:none;will-change:transform}
+.orb .art{position:relative;display:block;width:100%;height:100%}
+.orb canvas{width:100%;height:100%;display:block}
+.orb .hit{position:absolute;inset:0;width:100%;height:100%}
+.orb .hit path{fill:transparent;pointer-events:all;cursor:pointer}
+.orb:focus-visible{outline:2px dashed var(--hf);outline-offset:8px;border-radius:24px}
+#trail{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.v{position:absolute;left:0;top:0}
+.v canvas{position:relative;width:100%;height:100%;display:block}
+#dock{position:absolute;left:50%;bottom:var(--pad);transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:20;white-space:nowrap}
+#tabs{display:flex;gap:4px;padding:5px;border-radius:999px;border:1px solid rgba(127,127,127,.45);background:rgba(255,255,255,.18);backdrop-filter:blur(14px)}
+#tabs button{padding:9px 16px;border-radius:999px;font-weight:700;font-size:15px}
+#tabs button[aria-pressed="true"]{background:var(--hf);color:var(--hb)}
+#enter{background:var(--hf);color:var(--hb);border-radius:999px;padding:15px 26px;font-weight:800;font-size:17px;box-shadow:0 14px 34px rgba(0,0,0,.22);transition:transform .25s}
+#enter:hover{transform:scale(1.06)}
+.steps{position:absolute;left:var(--pad);bottom:var(--pad);list-style:none;counter-reset:s;z-index:20;pointer-events:none}
+.steps li{counter-increment:s}
+.steps li::before{content:"0" counter(s) "  ";white-space:pre;opacity:.6}
+.hint{position:absolute;right:var(--pad);bottom:var(--pad);text-align:right;z-index:20;pointer-events:none}
+.hint .touch{display:none}
+/* hints that there is more to turn to: small arrows, and the waiting products' names, out of focus */
+.turn{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;z-index:15;--dir:1}
+.turn svg{display:block;width:38px;height:38px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 2.4s ease-in-out infinite}
+.turn.prev{--dir:-1}
+.turn.prev svg{transform:scaleX(-1);animation-delay:1.2s}
+/* they take turns: each moves outward and back while the other is still */
+@keyframes nudge{20%{translate:calc(var(--dir) * 7px) 0}0%,40%,100%{translate:0 0}}
+.peer{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:clamp(14px,1.5vw,21px);font-weight:800;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;filter:blur(.8px);opacity:0;padding-left:.08em;color:var(--hf)}
+/* the product flying into a story */
+#fly{position:fixed;z-index:210;pointer-events:none;transform-origin:0 0}
+#fly canvas{width:100%;height:100%;display:block}
+#cover{position:fixed;inset:0;z-index:200;pointer-events:none;clip-path:inset(100% 0 0 0)}
+
+@media (max-width:1100px){ .steps,.hint{display:none} }
+/* tall screens wider than a phone */
+@media (min-width:761px) and (orientation:portrait){ #hword{top:39%} }
+/* phone */
+@media (max-width:760px){
+  .head1 h1{font-size:min(11.6vw,7.2vh)}
+  .head1 br{display:inline}
+  .head1 p{font-size:14px;max-width:30ch;margin-left:auto;margin-right:auto}
+  #hword{top:33.5%}
+  #dock{flex-direction:column;gap:10px}
+  .hint{display:block;left:0;right:0;bottom:calc(var(--pad) + 122px);text-align:center}
+  .hint .mouse{display:none}
+  .hint .touch{display:inline}
+  .top .right{gap:10px}
+  .turn svg{width:31px;height:31px}
+  .top button{padding:6px 10px}
+}
+@media (max-width:760px) and (max-height:720px){ .head1 p,.hint{display:none} }
+/* the narrowest phones: keep the logo, counter and button on one row */
+@media (max-width:360px){ .top .right{gap:8px} .tally{gap:5px} .tally strong{font-size:20px} }
+@media (prefers-reduced-motion:reduce){ #drift,.rise,.turn svg{animation:none} .hint{display:none} }

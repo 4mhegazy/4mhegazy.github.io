@@ -1,0 +1,19 @@
+/* 2. the endless corridor */
+#scene-walls{background:var(--bone)}
+#tunnel{position:absolute;inset:0;perspective:760px;perspective-origin:50% 50%}
+#tunnel i{position:absolute;left:50%;top:50%;border-radius:10px;background:var(--k);display:grid;place-items:center;backface-visibility:hidden}
+#tunnel i canvas{width:88%;height:88%;object-fit:contain}
+#scene-walls .veil{position:absolute;inset:0;background:linear-gradient(180deg,var(--bone) 9%,rgba(236,232,223,0) 24%),radial-gradient(22% 30% at 100% 100%,var(--bone) 55%,rgba(236,232,223,0) 100%),radial-gradient(24% 30% at 50% 50%,var(--bone) 30%,rgba(236,232,223,0) 100%),linear-gradient(22deg,var(--bone) 24%,rgba(236,232,223,0) 46%)}
+#lines{position:absolute;inset:0;width:100%;height:100%;stroke:rgba(16,16,20,.16);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+#scene-walls .small{position:absolute;left:0;right:0;top:calc(var(--pad) + 52px);text-align:center}
+#scene-walls .big{position:absolute;left:var(--pad);bottom:var(--pad);font-size:clamp(46px,8.4vw,150px);line-height:.84;font-weight:800;font-stretch:75%;letter-spacing:.012em;word-spacing:.12em;text-transform:uppercase}
+#scene-walls .big em{display:block;color:var(--cobalt)}
+#tally{position:absolute;right:var(--pad);bottom:var(--pad);text-align:right}
+#tally b{display:block;font-family:var(--display);font-size:clamp(48px,7vw,120px);line-height:.9;font-weight:800;font-stretch:75%;font-variant-numeric:tabular-nums;letter-spacing:.012em}
+
+/* phone */
+@media (max-width:760px){
+  #scene-walls .veil{background:linear-gradient(180deg,var(--bone) 23%,rgba(236,232,223,0) 36%),linear-gradient(0deg,var(--bone) 24%,rgba(236,232,223,0) 42%)}
+  #scene-walls .big{font-size:15.5vw;bottom:calc(var(--pad) + 6px)}
+  #tally{bottom:auto;top:calc(var(--pad) + 112px);right:0;left:0;text-align:center}
+}

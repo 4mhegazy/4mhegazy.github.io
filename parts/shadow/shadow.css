@@ -1,0 +1,3 @@
+/* one soft oval, stretched into place by shadow.js */
+.shadow{position:absolute;left:0;top:0;width:200px;height:28px;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgb(48,22,10),rgba(48,22,10,.86) 25%,rgba(48,22,10,.32) 62%,rgba(48,22,10,0))}

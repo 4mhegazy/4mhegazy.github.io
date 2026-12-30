@@ -1,0 +1,5 @@
+#grid{position:absolute;inset:0 var(--pad);z-index:44;display:none;grid-template-columns:repeat(12,1fr);gap:16px;pointer-events:none}
+#grid i{background:rgba(255,40,130,.09);border-inline:1px solid rgba(255,40,130,.4)}
+#spec{position:absolute;display:none;z-index:48;right:calc(var(--pad) + 14px);top:calc(var(--pad) + 52px);font-family:var(--mono);font-size:11px;line-height:1.55;background:var(--white);color:var(--ink);border:1px solid var(--ink);border-radius:8px;padding:10px 12px;max-width:270px;pointer-events:none;white-space:pre-line}
+.specs #grid{display:grid}
+.specs #spec{display:block}

@@ -1,0 +1,28 @@
+/* The look in one place: change a colour or a font here and it changes everywhere.
+   (A new font also needs its file in fonts/, an entry in fonts/fonts.css and a preload line in index.html.) */
+:root{
+  color-scheme:light;
+
+  /* colours */
+  --bone:#ece8df;        /* light background */
+  --ink:#101014;         /* dark background and text */
+  --white:#fbfaf6;
+  --cobalt:#a8441f;      /* accent: headings, the about scene */
+  --flame:#ff6a2b;       /* focus rings, the AI tag */
+  --cream:#f3eee2;       /* pop-up card */
+  --field:#fffdf7;       /* form fields */
+  --moss:#232a12;        /* pop-up text and button */
+  --paper:#f4f1ea;       /* the sheet behind a printed design */
+
+  /* the current colourway, set by the page as visitors swipe */
+  --v:#d9a48f;
+  --vfg:#38160c;
+
+  /* type */
+  --display:"Bricolage Grotesque","Arial Narrow",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+
+  /* spacing from the screen edge */
+  --pad:clamp(16px,2.6vw,40px);
+}
